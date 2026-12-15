@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bd1057b9c18135c9f88ad86101b1e5f31efd980f92ba2ca756903fd52b5a8ad5",
-      "source": {
-        "revision": "2b7ae35d4903c1ef7a34ce8367af03b4973b79b9",
-        "path": "README.md",
-        "sha256": "b7d44454266ff0b3734bda8f3312fe73058aeb283182fab70e75594cdb355f94",
-        "authors": [
-          "William Zhao"
-        ],
-        "locator": "arXiv:2410.17057v1, Section 5, Table 4, A005183 row, and the following conjecture sentence, printed and PDF page 21.",
-        "prior_credit": "William Zhao conjectured this count from computational results and identified the sequence as OEIS A005183."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\operatorname{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2})$ be the set of permutations in $S_n$ sorted to the identity by $s\\circ\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2}$, where $s$ is West’s stack-sorting map. Equivalently, these are the inputs whose output from $\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2}$ avoids the classical pattern $231$. Prove or disprove Zhao’s conjecture that for every positive integer $n$,\n\n$$\n\\bigl|\\operatorname{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2})\\bigr|\n=(n-1)2^{n-2}+1.\n$$\n\nThe first term, at $n=1$, is $1$. Table 4 associates this enumeration with OEIS A005183.",
@@ -35,7 +23,43 @@
           "title": "同时规避 1-23 和 13-2 的栈的排序类计数",
           "value": "精确枚举经一个同时规避两种广义模式的栈与 West 栈排序映射排成恒等排列的输入。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The domain excludes length zero. At n=1, the only permutation qualifies and the zero factor n−1 makes the source expression equal 1 even with exponent −1. Lean truncates n−2 to zero there and gives the same value. At n=2, neither stack forbiddance nor the output test can occur and both permutations qualify, giving 2. For n≥3 the natural-number arithmetic agrees with the printed formula. Every indexed successor lies inside its word by j+1<length or i+1<k<length.",
+        "correspondence": {
+          "conclusion": "The number of distinct such inputs with classical-231-avoiding output equals (n−1)2^(n−2)+1 for every positive n, including value 1 at n=1.",
+          "correspondence": "The output test after one pass through the two-pattern stack characterizes sorting by the composition with West’s map. A proof establishes the tabulated formula at every positive length. A counterexample at one positive length refutes the tabulated formula.",
+          "definitions": "Introduction and figures, pp. 1–3, and §2.1, pp. 3–4, specify right-greedy processing and vincular containment. §3 and Lemma 3.1, p. 4, give the sorting class and classical 231 characterization. The paragraph before Table 4 requires the stack to avoid both patterns.",
+          "hypotheses": "For every positive integer n, inputs are the permutations of 1 through n and the stack starts empty. The Table 4 row inherits the positive-length sorting-class convention in §§2–3 and §5.",
+          "reviewer": "site-review-hVbe2wGJVRf5FkinQqi0YIFn7ioR1i8ykv330vszYdk",
+          "scope": "This review covers the A005183 row only. Lemma 2.2 and Corollary 2.3 identify avoidance of 13-2 with classical 132 avoidance, so replacing only the second forbidden pattern gives an identical stack map and count. The paper’s single-pattern and two-classical-pattern results concern other stacks. The located records contain no separately identified Lean4Human entry or complete answer for this target.",
+          "source_statement": "William Zhao, arXiv:2410.17057v1 (19 October 2024), §5, printed and PDF p. 21, Table 4, A005183 row and the following conjecture sentence. The row visually underlines 23 in 123 and 13 in 132, and gives (n−1)2^(n−2)+1."
+        },
+        "dependencies": "The mathematical correspondence uses the right-greedy convention, the vincular definitions and Knuth’s Lemma 3.1. The target imports Mathlib.Data.List.Permutation and Mathlib.Data.Finset.Card. Lean was reviewed by source inspection. KaTeX 0.19.1 rendered 10 statement and 8 assumption formulas per language from the revision-1 management readback, with identical TeX and underlining in the two languages.",
+        "domains": "n is a natural number with 1 ≤ n. The input universe is S_n. Stack words and output words are lists of distinct entries drawn from the input permutation. Occurrence witnesses range over Fin word.length.",
+        "evidence": {
+          "audit_sha256": "88c2b82a3ffb3ce0aabf65dfecf00f2d7b7f8a626bef38224607c525f6a3ff6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe375a9bf53c99e34982ede6b0f6264ae8e07b5d7bd7d2c33922673b26c0aceb"
+        },
+        "nonvacuity": "The domain includes n=1 and n=2. For any positive n, the increasing input pushes into a decreasing stack and its drain avoids classical 231. Independent finite enumeration found 1, 2, 5, 13, 33, 81 and 193 qualifying inputs at n=1 through 7.",
+        "preparer": "site-publication-2b7ae35d4903c1ef7a34ce8367af03b4973b79b9",
+        "reviewer": "site-review-hVbe2wGJVRf5FkinQqi0YIFn7ioR1i8ykv330vszYdk",
+        "source_sha256": "b7d44454266ff0b3734bda8f3312fe73058aeb283182fab70e75594cdb355f94",
+        "target_digest": "bd1057b9c18135c9f88ad86101b1e5f31efd980f92ba2ca756903fd52b5a8ad5"
+      },
+      "source": {
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "arXiv:2410.17057v1, Section 5, Table 4, A005183 row, and the following conjecture sentence, printed and PDF page 21.",
+        "path": "README.md",
+        "prior_credit": "William Zhao conjectured this count from computational results and identified the sequence as OEIS A005183.",
+        "revision": "2b7ae35d4903c1ef7a34ce8367af03b4973b79b9",
+        "sha256": "b7d44454266ff0b3734bda8f3312fe73058aeb283182fab70e75594cdb355f94"
+      },
+      "state": "ready",
+      "target_digest": "bd1057b9c18135c9f88ad86101b1e5f31efd980f92ba2ca756903fd52b5a8ad5"
     }
   }
 }

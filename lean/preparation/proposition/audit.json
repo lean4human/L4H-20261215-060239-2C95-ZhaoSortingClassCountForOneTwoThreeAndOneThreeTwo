@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the permutation universe contains just [1]. At n=2 it contains [1,2] and [2,1]. Length zero is excluded by the target binder.",
+      "clause": "positive-length-permutations",
+      "conclusion": "sortingClassSize n counts the intended inputs, rather than the distinct outputs.",
+      "definitions": "List.range' 1 n lists 1 through n by unit steps. Its permutations enumerate S_n. The resulting Finset counts distinct input permutations passing the filter.",
+      "dependencies": "Mathlib lists, permutation enumeration and Finset cardinality.",
+      "hypotheses": "The counted objects are full permutations with exactly n entries. Processing begins with the empty stack.",
+      "nonvacuity": "For each allowed n the input range itself is a permutation of 1 through n.",
+      "quantifiers": "The target’s universal binder covers each natural number n with 1 ≤ n.",
+      "scope_and_credit": "Matches Zhao’s S_n domain and the definition of Sort_n in §3, p. 4, as used in Table 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "j+1<word.length ensures the successor index is in range. i and j are bounded by Fin, and there can be no witness for length below three.",
+      "clause": "pattern-1-23",
+      "conclusion": "The increasing triple triggers the forbidden predicate exactly when it has the required last-two adjacency.",
+      "definitions": "i<j and word[i]<word[j]<word[j+1] give relative order 123. Only the second and third positions are required to be adjacent.",
+      "dependencies": "Zhao’s vincular containment convention in §2.1 and the comparison of natural-number entries.",
+      "hypotheses": "The proposed stack is read from top to bottom.",
+      "nonvacuity": "The word [1,2,3] provides i=0 and j=1.",
+      "quantifiers": "There exist first and second positions i,j in Fin word.length, with third position j+1.",
+      "scope_and_credit": "The A005183 row underlines 23 in 123, preserving the exact first restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i+1<k<word.length places the successor in range and excludes witnesses for length below three.",
+      "clause": "pattern-13-2",
+      "conclusion": "The 132 triple triggers the forbidden predicate exactly when it has the required first-two adjacency.",
+      "definitions": "i+1<k and word[i]<word[k]<word[i+1] give relative order 132 with the first two positions adjacent.",
+      "dependencies": "Zhao’s vincular containment convention in §2.1 and the comparison of natural-number entries.",
+      "hypotheses": "The proposed stack is read from top to bottom.",
+      "nonvacuity": "The word [1,3,2] provides i=0 and k=2.",
+      "quantifiers": "There exist first and third positions i,k in Fin word.length, with second position i+1.",
+      "scope_and_credit": "The A005183 row underlines 13 in 132. Zhao’s Lemma 2.2, p. 4, gives equivalent avoidance of classical 132 on permutations, which applies to each distinct-letter stack word by standardization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty stack accepts the next entry. An empty remaining input drains the current stack. Retrying removes exactly one stack entry, so it reaches a legal push in finitely many steps.",
+      "clause": "right-greedy-stack",
+      "conclusion": "A legal push occurs immediately. A forbidden push causes a top pop and retry, with final drainage from top to bottom.",
+      "definitions": "The forbidden predicate uses the disjunction of the two patterns. push returns the popped prefix and the revised stack. process concatenates prefixes in input order and finally outputs the remaining stack.",
+      "dependencies": "The two earlier occurrence predicates and a decidable test of their union.",
+      "hypotheses": "The input is read in order, the head represents the stack top, and sortingClassSize starts process with an empty stack.",
+      "nonvacuity": "Input [3,2,1] reaches stack [2,3]. The attempted [1,2,3] makes the algorithm emit 2 and then accept 1 over 3.",
+      "quantifiers": "Each next input entry is tested against the entire candidate stack. Each retry uses the same entry.",
+      "scope_and_credit": "Matches Zhao’s right-greedy rule from the introduction, §§2.1 and 5, and the two simultaneous restrictions described before Table 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin enforces all three bounds and the positions need not be consecutive. Outputs of length one or two qualify automatically.",
+      "clause": "classical-231-output",
+      "conclusion": "The filter is equivalent to sorting to the identity under West’s map after the first stack.",
+      "definitions": "The inequalities word[k]<word[i]<word[j] have ranks 2,3,1 in reading order. The filter keeps precisely outputs with no such subsequence.",
+      "dependencies": "Knuth’s 231 characterization, cited by Zhao as Lemma 3.1, p. 4.",
+      "hypotheses": "The checked word is the output of the two-pattern right-greedy pass from the empty stack.",
+      "nonvacuity": "Output [2,3,1] is excluded and output [3,2,1] qualifies.",
+      "quantifiers": "The occurrence existentially chooses three positions i<j<k in the full output.",
+      "scope_and_credit": "Lemma 3.1 establishes the reduction to the output test. The two-pattern count is Zhao’s separate Table 4 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the zero factor yields 1. At n=2 the exponent is zero and the formula yields 2. For n≥3 the exponent is positive and subtraction agrees with the printed expression.",
+      "clause": "a005183-count",
+      "conclusion": "The formula is exactly (n−1)2^(n−2)+1, as printed in the A005183 row.",
+      "definitions": "The left-hand side is sortingClassSize n. The right-hand side multiplies n−1 by 2 raised to n−2, then adds 1.",
+      "dependencies": "The permutation universe, right-greedy process, classical 231 test, and natural-number arithmetic.",
+      "hypotheses": "All positive input lengths are included. The equality assumes neither an upper length bound nor an additional pattern condition.",
+      "nonvacuity": "A separate finite enumeration for n=1 through 7 returned 1, 2, 5, 13, 33, 81 and 193.",
+      "quantifiers": "The equality must hold for every n : Nat satisfying 1 ≤ n, and a single allowed counterexample refutes it.",
+      "scope_and_credit": "Zhao presents this as a computational conjecture on p. 21. A005183 names the associated sequence. The located materials supply no complete proof or disproof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convention at n=1 preserves the first term and the formula has no exception starting at n=2 or n=3.",
+      "clause": "length-one-value",
+      "conclusion": "The count is 1 and the formula is 0×2^0+1=1. The printed right-hand side also evaluates to 1 since 0×2^(−1)=0.",
+      "definitions": "The singleton input yields a singleton output containing no triple. Lean’s subtraction on Nat gives 1−2=0.",
+      "dependencies": "The positive-length binder and the absence of three positions in a singleton.",
+      "hypotheses": "The condition 1≤n holds at n=1.",
+      "nonvacuity": "The sole qualifying permutation at n=1 is [1].",
+      "quantifiers": "Specialize the full target to n=1.",
+      "scope_and_credit": "Records the first term implicit in Zhao’s Table 4 formula and explicit in the frozen manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe375a9bf53c99e34982ede6b0f6264ae8e07b5d7bd7d2c33922673b26c0aceb",
+  "repository": "lean4human/L4H-20261215-060239-2C95-ZhaoSortingClassCountForOneTwoThreeAndOneThreeTwo",
+  "reviewer_operation": "site-review-hVbe2wGJVRf5FkinQqi0YIFn7ioR1i8ykv330vszYdk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original sentence on p. 21 reads “We leave the proof of these results tabulated in Table 4 as conjectures.” The A005183 row supplies the precise pattern pair and formula, with its two underlines verified visually. The surrounding paragraph extends the same sorting-class definition to a stack avoiding both patterns, and p. 4, Lemma 3.1, states “The set of permutations sorted by s to the identity is Av(231).” The positive-length convention and n=1 value are preserved. The saved main citation appropriately has role original-conjecture and the registration is an open-question with form conjecture. The saved OEIS citation identifies the comparison sequence. Lemma 2.2 proves an equivalence of avoidance conditions, while Lemma 3.1 supplies the second-stack criterion. Neither cited lemma establishes the enumeration. For the single classical-132 stack, Corollary 3.26 gives 15 at length 4, compared with 13 for A005183. The both-classical (123,132) stack also differs: on input 4132 it produces 3214, while the A005183 stack produces 2314. Table 4’s A000325 row uses 1-32 as its second pattern and gives 12 at length 4. Known coverage and duplicate checks are bounded to the located paper and supplied records, without a catalog-wide conclusion.",
+  "source_digest": "b7d44454266ff0b3734bda8f3312fe73058aeb283182fab70e75594cdb355f94",
+  "target_id": "proposition"
+}
