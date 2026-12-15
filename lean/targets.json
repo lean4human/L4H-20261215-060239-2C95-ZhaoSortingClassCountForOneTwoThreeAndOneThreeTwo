@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-060239-2C95-ZhaoSortingClassCountForOneTwoThreeAndOneThreeTwo",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bd1057b9c18135c9f88ad86101b1e5f31efd980f92ba2ca756903fd52b5a8ad5",
+      "source": {
+        "revision": "2b7ae35d4903c1ef7a34ce8367af03b4973b79b9",
+        "path": "README.md",
+        "sha256": "b7d44454266ff0b3734bda8f3312fe73058aeb283182fab70e75594cdb355f94",
+        "authors": [
+          "William Zhao"
+        ],
+        "locator": "arXiv:2410.17057v1, Section 5, Table 4, A005183 row, and the following conjecture sentence, printed and PDF page 21.",
+        "prior_credit": "William Zhao conjectured this count from computational results and identified the sequence as OEIS A005183."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\operatorname{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2})$ be the set of permutations in $S_n$ sorted to the identity by $s\\circ\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2}$, where $s$ is West’s stack-sorting map. Equivalently, these are the inputs whose output from $\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2}$ avoids the classical pattern $231$. Prove or disprove Zhao’s conjecture that for every positive integer $n$,\n\n$$\n\\bigl|\\operatorname{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2})\\bigr|\n=(n-1)2^{n-2}+1.\n$$\n\nThe first term, at $n=1$, is $1$. Table 4 associates this enumeration with OEIS A005183.",
+          "title": "Sorting-class size of the stack avoiding 1-23 and 13-2",
+          "value": "An exact enumeration of the sorting class for one stack subject to two vincular avoidance conditions, followed by West’s stack-sorting map."
+        },
+        "zh": {
+          "statement": "记 $\\operatorname{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2})$ 为 $S_n$ 中经 $s\\circ\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2}$ 排成恒等排列的所有排列，其中 $s$ 是 West 的栈排序映射。等价地，这些排列经 $\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2}$ 得到的输出规避经典模式 $231$。证明或否证 Zhao 的猜想：对每个正整数 $n$，\n\n$$\n\\bigl|\\operatorname{Sort}_n(\\mathrm{SC}_{1\\underline{23},\\,\\underline{13}2})\\bigr|\n=(n-1)2^{n-2}+1.\n$$\n\n首项在 $n=1$ 处取值 $1$。原文表 4 将这一计数与 OEIS A005183 对应。",
+          "title": "同时规避 1-23 和 13-2 的栈的排序类计数",
+          "value": "精确枚举经一个同时规避两种广义模式的栈与 West 栈排序映射排成恒等排列的输入。"
+        }
+      }
+    }
+  }
 }
